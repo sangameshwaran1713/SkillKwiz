@@ -203,9 +203,6 @@ export default function AuthenticateSkillsSection() {
                 exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
               >
-                <span className="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider uppercase rounded-full bg-[#c3dfff]/70 text-[#00418d]">
-                  {currentContent.label}
-                </span>
                 <h2 className="text-3xl md:text-4xl font-bold text-[#00418d] mb-4 leading-tight">
                   {currentContent.headingLine1}
                   <br />
