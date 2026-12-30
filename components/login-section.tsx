@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { CheckCircle2, Eye, EyeOff, X } from "lucide-react";
 
 export default function LoginSection() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
@@ -12,8 +12,21 @@ export default function LoginSection() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [authModal, setAuthModal] = useState<{
+    title: string;
+    message: string;
+  } | null>(null);
 
   const isSignUp = mode === "signup";
+
+  useEffect(() => {
+    if (!authModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAuthModal(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [authModal]);
 
   const switchMode = (nextMode: "signin" | "signup") => {
     setMode(nextMode);
@@ -26,10 +39,18 @@ export default function LoginSection() {
       setFeedback("Passwords do not match. Please try again.");
       return;
     }
-    setFeedback(
+    setFeedback(null);
+    const trimmedEmail = email.trim();
+    setAuthModal(
       isSignUp
-        ? "Sign up request received. Please continue from the Services page to complete registration."
-        : "Sign in form submitted. Please continue from the Services page to access your dashboard."
+        ? {
+            title: "Account created",
+            message: `You are signed up as ${trimmedEmail}.`,
+          }
+        : {
+            title: "Signed in",
+            message: `You are signed in as ${trimmedEmail}.`,
+          }
     );
   };
 
@@ -232,6 +253,54 @@ export default function LoginSection() {
           </div>
         </div>
       </div>
+
+      {/* Sign In / Sign Up Success Popup Modal */}
+      {authModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="auth-modal-title"
+          onClick={() => setAuthModal(null)}
+        >
+          <div
+            className="relative bg-white text-gray-900 rounded-2xl shadow-2xl px-8 py-10 max-w-md w-full text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setAuthModal(null)}
+              aria-label="Close popup"
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors p-1 rounded-full"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex justify-center mb-4">
+              <CheckCircle2 className="w-16 h-16 text-green-600 stroke-[2.2]" />
+            </div>
+
+            <h3
+              id="auth-modal-title"
+              className="text-2xl font-bold text-gray-900 mb-3"
+            >
+              {authModal.title}
+            </h3>
+
+            <p className="text-gray-600 text-base mb-7 break-words">
+              {authModal.message}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setAuthModal(null)}
+              className="bg-[#335f92] hover:bg-[#00418d] text-white font-medium px-8 py-2.5 rounded-md transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
