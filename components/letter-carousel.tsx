@@ -1,12 +1,11 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
 interface CarouselSlide {
-  letters: string[];
   title: string;
-  description: string;
   backgroundImage: string;
 }
 
@@ -16,27 +15,19 @@ export default function LetterCarousel() {
 
   const slides: CarouselSlide[] = [
     {
-      letters: ["S", "K", "I", "L", "L"],
       title: "Skill Assessment",
-      description: "Evaluate your knowledge with our comprehensive skill tests",
       backgroundImage: "/images/homepage/Carousel/Drivers License.jpg",
     },
     {
-      letters: ["Q", "U", "I", "Z"],
       title: "Quiz Excellence",
-      description: "Interactive quizzes designed by industry experts",
       backgroundImage: "/images/homepage/Carousel/Pick - Laptop.jpg",
     },
     {
-      letters: ["L", "E", "A", "R", "N"],
       title: "Learning Journey",
-      description: "Continuous improvement through personalized feedback",
       backgroundImage: "/images/homepage/Carousel/Secure Center.jpg",
     },
     {
-      letters: ["H", "I", "R", "E"],
       title: "Hiring Simplified",
-      description: "Connect verified skills with the right opportunities",
       backgroundImage: "/images/homepage/Carousel/Skill Library.jpg",
     },
   ];
@@ -66,12 +57,12 @@ export default function LetterCarousel() {
   }, [currentSlide, isAnimating]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6">
-      <div className="relative overflow-hidden rounded-xl bg-white shadow-lg">
-        <div className="relative h-[300px] w-full">
+    <div className="w-full">
+      <div className="relative overflow-hidden rounded-xl bg-white shadow-lg h-[420px] md:h-[520px]">
+        <div className="relative h-full w-full">
           {slides.map((slide, index) => (
             <div
-              key={index}
+              key={slide.title}
               className={`absolute inset-0 w-full h-full transition-all duration-500 ease-in-out ${
                 index === currentSlide
                   ? "opacity-100 translate-x-0"
@@ -80,7 +71,7 @@ export default function LetterCarousel() {
                   : "opacity-0 translate-x-full"
               }`}
             >
-              {/* Background Image with Overlay */}
+              {/* Clean full-bleed banner image */}
               <div className="absolute inset-0 z-0">
                 <Image
                   src={slide.backgroundImage || "/placeholder.svg"}
@@ -89,29 +80,19 @@ export default function LetterCarousel() {
                   className="object-cover"
                   priority={index === 0}
                 />
-                <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"></div>
               </div>
 
-              <div className="flex flex-col h-full relative z-10">
-                {/* Letters row */}
-                <div className="flex justify-center items-center py-8 gap-4">
-                  {slide.letters.map((letter, letterIndex) => (
-                    <div
-                      key={letterIndex}
-                      className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center bg-gradient-to-br from-[#00418d] to-[#0066cc] text-white text-3xl md:text-4xl font-bold rounded-lg shadow-md transform hover:scale-110 transition-transform"
-                    >
-                      {letter}
-                    </div>
-                  ))}
-                </div>
-
-                {/* Content */}
-                <div className="text-center px-6 py-4">
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {slide.title}
-                  </h3>
-                  <p className="text-white/90">{slide.description}</p>
-                </div>
+              {/* Exact banner title styling & alignment matching skillkwizz-website.vercel.app */}
+              <div className="relative h-full z-10">
+                <h3
+                  className={`absolute top-28 md:top-40 ${
+                    slide.title === "Hiring Simplified"
+                      ? "left-1/2 -translate-x-1/2 text-center"
+                      : "left-4 md:left-6"
+                  } text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-blue-600 to-yellow-400 bg-clip-text text-transparent drop-shadow-sm whitespace-nowrap`}
+                >
+                  {slide.title}
+                </h3>
               </div>
             </div>
           ))}
@@ -135,12 +116,12 @@ export default function LetterCarousel() {
 
         {/* Indicators */}
         <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-10">
-          {slides.map((_, index) => (
+          {slides.map((slide, index) => (
             <button
-              key={index}
+              key={slide.title}
               onClick={() => setCurrentSlide(index)}
-              className={`w-2.5 h-2.5 rounded-full transition-all ${
-                index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-white/70"
+              className={`h-2.5 rounded-full transition-all ${
+                index === currentSlide ? "bg-[#f73e5d] w-8" : "bg-white/70 w-2.5"
               }`}
               aria-label={`Go to slide ${index + 1}`}
             />
