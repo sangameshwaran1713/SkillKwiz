@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Info, Calendar, Clock } from "lucide-react";
+import { Info, Calendar, Clock, CheckCircle2 } from "lucide-react";
 
 export default function ScheduleAssessment() {
   const [selectedCompany, setSelectedCompany] = useState<string>("microsoft");
+  const [showThankYou, setShowThankYou] = useState<boolean>(false);
 
   return (
     <div className="text-white">
@@ -18,8 +19,8 @@ export default function ScheduleAssessment() {
       <div className="space-y-8">
         {/* Message */}
         <p className="text-center text-lg">
-          Great!! multiple employers have authorised you to take a skin
-          assessment with SkillKwizz . Choose one. You can revisit this page to
+          Great!! multiple employers have authorised you to take a skill
+          assessment with SkillKwiz. Choose one. You can revisit this page to
           schedule for others
         </p>
 
@@ -267,11 +268,52 @@ export default function ScheduleAssessment() {
 
         {/* Submit Button */}
         <div className="flex justify-center mt-8">
-          <button className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90">
+          <button
+            type="button"
+            onClick={() => setShowThankYou(true)}
+            className="px-20 py-2 rounded bg-gradient-to-r from-[#4ECDC4] to-[#2d8a84] text-white hover:opacity-90"
+          >
             Submit
           </button>
         </div>
       </div>
+
+      {/* Thank You Popup Modal — explicit dark text so it is always visible inside the text-white wrapper */}
+      {showThankYou && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="thank-you-title"
+          onClick={() => setShowThankYou(false)}
+        >
+          <div
+            className="bg-white text-gray-900 rounded-xl shadow-2xl p-8 max-w-md w-full text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex justify-center mb-4">
+              <CheckCircle2 className="w-12 h-12 text-green-600" />
+            </div>
+            <h2
+              id="thank-you-title"
+              className="text-2xl font-bold text-[#00418d] mb-2"
+            >
+              Thank You!
+            </h2>
+            <p className="text-gray-700 mb-6">
+              Your assessment slot request has been submitted successfully. We
+              will send the confirmation details to your registered email.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowThankYou(false)}
+              className="px-8 py-2.5 rounded-md bg-[#335f92] hover:bg-[#00418d] text-white font-medium transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
