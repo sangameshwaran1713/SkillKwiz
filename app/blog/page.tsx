@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import { Download } from "lucide-react";
 
 export default function BlogPage() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -15,16 +16,22 @@ export default function BlogPage() {
       img: "/images/blogpage/1.png",
       title: "The Importance of Upskilling in Today's Job Market",
       subtitle: "Why Upskilling Matters in 2025",
+      file: "/downloads/why-upskilling-matters-in-2025.pdf",
+      filename: "why-upskilling-matters-in-2025.pdf",
     },
     {
       img: "/images/blogpage/2.png",
       title: "How Gamified Learning Enhances Skill Retention",
       subtitle: "The Psychology Behind Gamification",
+      file: "/downloads/the-psychology-behind-gamification.pdf",
+      filename: "the-psychology-behind-gamification.pdf",
     },
     {
       img: "/images/blogpage/3.png",
       title: "Soft Skills vs. Hard Skills: What Matters More?",
       subtitle: "The Difference Between Soft and Hard Skills",
+      file: "/downloads/soft-skills-vs-hard-skills.pdf",
+      filename: "soft-skills-vs-hard-skills.pdf",
     },
   ];
   return (
@@ -67,9 +74,14 @@ export default function BlogPage() {
                     />
                   </div>
                   <h3 className="text-lg font-bold mb-1">{post.title}</h3>
-                  <p className="text-sm text-[#00418d] font-medium">
-                    {post.subtitle}
-                  </p>
+                  <a
+                    href={post.file}
+                    download={post.filename}
+                    className="inline-flex items-center gap-1.5 text-sm text-[#00418d] font-medium hover:underline w-fit"
+                  >
+                    <span>{post.subtitle}</span>
+                    <Download className="w-3.5 h-3.5 shrink-0" />
+                  </a>
                 </div>
               ))}
             </div>
