@@ -23,7 +23,7 @@ export default function SkillKwizLogo({
       height={121}
       priority
       className={`w-auto object-contain select-none ${
-        compact ? "h-10 sm:h-11" : "h-12 lg:h-[54px]"
+        compact ? "h-10 sm:h-12" : "h-14 lg:h-16"
       } ${className}`}
     />
   );
