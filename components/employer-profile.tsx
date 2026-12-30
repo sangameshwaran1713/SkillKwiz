@@ -1,18 +1,15 @@
-import { Edit } from "lucide-react";
-import Image from "next/image";
+import { Edit, User } from "lucide-react";
 
 export default function EmployerProfile() {
   return (
     <div className="text-white">
       <div className="flex flex-col md:flex-row items-center md:items-start gap-8 bg-white/10 rounded-lg p-6">
-        <div className="w-40 h-40 rounded-full overflow-hidden bg-gradient-to-b from-gray-300 to-gray-400 flex-shrink-0">
-          <Image
-            src="/images/profile-pic.png"
-            alt="Profile"
-            width={160}
-            height={160}
-            className="w-full h-full object-cover"
-          />
+        <div
+          className="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden bg-gradient-to-br from-[#335f92] to-[#00418d] border-2 border-white/30 shadow-md flex items-center justify-center flex-shrink-0"
+          role="img"
+          aria-label="Robert Jane profile avatar"
+        >
+          <User className="w-20 h-20 text-white/90" aria-hidden="true" />
         </div>
 
         <div className="flex-1">
