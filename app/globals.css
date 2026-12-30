@@ -24,14 +24,6 @@ body {
   .text-balance {
     text-wrap: balance;
   }
-
-  .font-skillkwiz-wordmark {
-    font-family: "Aardvark Cafe", var(--font-aardvark-fallback), "Fredoka", sans-serif;
-  }
-
-  .font-skillkwiz-tagline {
-    font-family: "GardensC", "Gardens C", var(--font-gardens-fallback), "Quicksand", sans-serif;
-  }
 }
 
 @layer base {
